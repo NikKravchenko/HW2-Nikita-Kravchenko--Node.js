@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:3000
+
+### 1. GET all announcements (no params)
+GET {{baseUrl}}/announcements
+
+### 2. GET announcements with search
+GET {{baseUrl}}/announcements?search=ноутбук
+
+### 3. GET announcements with sort and page
+GET {{baseUrl}}/announcements?sort=oldest&page=2
+
+### 4. GET announcement by ID (exists - note: change ID to one that exists)
+GET {{baseUrl}}/announcements/1
+
+### 5. GET announcement by ID (does not exist)
+GET {{baseUrl}}/announcements/9999
+
+### 6. POST create announcement (valid data)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук ASUS ROG",
+  "description": "Ігровий ноутбук, RTX 3060, 16GB RAM, SSD 512GB",
+  "price": 32000.0,
+  "category": "sale",
+  "contactInfo": "0991112233"
+}
+
+### 7. POST create announcement (invalid data - validation test)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "No",
+  "description": "Short",
+  "price": -10,
+  "category": "invalid_category",
+  "contactInfo": "123"
+}
+
+### 8. PATCH update announcement (partial data - note: change ID to one that exists)
+PATCH {{baseUrl}}/announcements/1
+Content-Type: application/json
+
+{
+  "price": 28000.0,
+  "description": "Оновлений опис: Ноутбук у відмінному стані."
+}
+
+### 9. PATCH update announcement (does not exist)
+PATCH {{baseUrl}}/announcements/9999
+Content-Type: application/json
+
+{
+  "title": "Оновлена назва"
+}
+
+### 10. DELETE announcement (exists - note: change ID to one that exists)
+DELETE {{baseUrl}}/announcements/1
+
+### 11. DELETE announcement (does not exist)
+DELETE {{baseUrl}}/announcements/9999
