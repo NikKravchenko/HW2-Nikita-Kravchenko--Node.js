@@ -1,0 +1,109 @@
+@baseUrl = http://localhost:3000
+
+### Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "ivan_petrenko",
+  "password": "password123",
+  "name": "Іван"
+}
+
+### Register Duplicate (409)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "ivan_petrenko",
+  "password": "password123",
+  "name": "Іван"
+}
+
+### Login Invalid (401)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "ivan_petrenko",
+  "password": "wrongpassword"
+}
+
+### Login Valid
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "ivan_petrenko",
+  "password": "password123"
+}
+
+### Get Profile (Unauthorized 401)
+GET {{baseUrl}}/auth/me
+
+### Get Profile (Success)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer <insert_access_token_here>
+
+### Refresh Token (From body)
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "<insert_refresh_token_here>"
+}
+
+### Create Announcement (Unauthorized 401)
+POST {{baseUrl}}/announcements
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук ASUS ROG",
+  "description": "Ігровий ноутбук, RTX 3060, 16GB RAM, SSD 512GB",
+  "price": 32000.0,
+  "category": "sale",
+  "contactInfo": "0991112233"
+}
+
+### Create Announcement (Success)
+POST {{baseUrl}}/announcements
+Authorization: Bearer <insert_access_token_here>
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук ASUS ROG",
+  "description": "Ігровий ноутбук, RTX 3060, 16GB RAM, SSD 512GB",
+  "price": 32000.0,
+  "category": "sale",
+  "contactInfo": "0991112233"
+}
+
+### Update Announcement (Success)
+PATCH {{baseUrl}}/announcements/1
+Authorization: Bearer <insert_access_token_here>
+Content-Type: application/json
+
+{
+  "price": 30000.0
+}
+
+### Update Announcement (Forbidden 403)
+PATCH {{baseUrl}}/announcements/1
+Authorization: Bearer <insert_other_user_access_token_here>
+Content-Type: application/json
+
+{
+  "price": 25000.0
+}
+
+### Delete Announcement (Forbidden 403)
+DELETE {{baseUrl}}/announcements/1
+Authorization: Bearer <insert_other_user_access_token_here>
+
+### Delete Announcement (Success)
+DELETE {{baseUrl}}/announcements/1
+Authorization: Bearer <insert_access_token_here>
+
+### Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer <insert_access_token_here>
