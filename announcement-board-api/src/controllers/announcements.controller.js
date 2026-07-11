@@ -11,9 +11,6 @@ export const getAnnouncements = async (req, res) => {
   if (search) {
     where.title = {
       contains: search,
-      // SQLite is case-insensitive by default for contains, but we specify it just in case
-      // Note: SQLite doesn't natively support mode: 'insensitive' in prisma, but contains works case-insensitively for ASCII.
-      // We will just use contains: search.
     };
   }
 
@@ -21,7 +18,6 @@ export const getAnnouncements = async (req, res) => {
     createdAt: sort === 'oldest' ? 'asc' : 'desc',
   };
 
-  // Run queries in parallel
   const [data, total] = await Promise.all([
     prisma.announcement.findMany({
       where,
@@ -74,8 +70,6 @@ export const createAnnouncement = async (req, res) => {
 export const updateAnnouncement = async (req, res) => {
   const id = Number(req.params.id);
 
-  // Prisma update will automatically throw P2025 if the record is not found,
-  // which will be handled as 404 by the app error handler.
   const announcement = await prisma.announcement.update({
     where: { id },
     data: req.body,
@@ -87,8 +81,6 @@ export const updateAnnouncement = async (req, res) => {
 export const deleteAnnouncement = async (req, res) => {
   const id = Number(req.params.id);
 
-  // Prisma delete will automatically throw P2025 if the record is not found,
-  // which will be handled as 404 by the app error handler.
   await prisma.announcement.delete({
     where: { id },
   });

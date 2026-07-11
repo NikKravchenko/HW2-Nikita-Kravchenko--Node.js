@@ -29,13 +29,10 @@ app.use(express.json())
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 
-// Import routes
 import announcementsRouter from './src/routes/announcements.routes.js'
 
-// Connect routes
 app.use('/announcements', announcementsRouter)
 
-// Celebrate errors middleware (must be registered after routes, before general error handler)
 app.use(celebrateErrors())
 
 // 404 Not Found handler - must be after all routes

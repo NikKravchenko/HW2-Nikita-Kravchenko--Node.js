@@ -34,5 +34,5 @@ export const updateAnnouncementValidator = celebrate({
     price: Joi.number().positive().optional(),
     category: Joi.string().valid('sale', 'service', 'job', 'other').optional(),
     contactInfo: Joi.string().trim().min(5).optional(),
-  }).min(1), // Requires at least one field to be present
+  }).min(1),
 });
